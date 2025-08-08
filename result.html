@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="bg-white border rounded-lg shadow-sm p-6">
+    <div class="flex items-start justify-between">
+      <div>
+        <h1 class="text-xl font-semibold">Résultat du QuickScan</h1>
+        <p class="text-slate-600 text-sm mt-1">Site : <span class="font-medium">{{ scan.site }}</span> — {{ scan.created_at.strftime('%d/%m/%Y %H:%M') }}</p>
+      </div>
+      <a href="/rapport/{{ scan.id }}.pdf" class="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700">Télécharger le PDF</a>
+    </div>
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="col-span-1 md:col-span-1">
+        <div class="p-4 border rounded">
+          <div class="text-sm text-slate-600">Score global</div>
+          <div class="text-4xl font-bold mt-1">{{ scan.score }}</div>
+          <div class="mt-2">
+            {% if scan.score < 40 %}
+              <span class="inline-block text-xs px-2 py-1 rounded bg-red-100 text-red-700">Risque élevé</span>
+            {% elif scan.score < 70 %}
+              <span class="inline-block text-xs px-2 py-1 rounded bg-amber-100 text-amber-800">Risque modéré</span>
+            {% else %}
+              <span class="inline-block text-xs px-2 py-1 rounded bg-emerald-100 text-emerald-800">Risque maîtrisé</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="p-4 border rounded mt-4">
+          <div class="text-sm font-medium mb-2">Recommandations</div>
+          <ul class="list-disc ml-5 space-y-1">
+            {% for r in recos %}
+            <li>{{ r }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <div class="col-span-1 md:col-span-2">
+        <div class="p-4 border rounded">
+          <div class="text-sm font-medium mb-2">Réponses</div>
+          <dl class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for f in schema %}
+              <div>
+                <dt class="text-xs text-slate-500">{{ f.label }}</dt>
+                <dd class="text-sm">{{ data.get(f.name, '') }}</dd>
+              </div>
+            {% endfor %}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

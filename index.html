@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="bg-white border rounded-lg shadow-sm">
+    <div class="p-6 border-b">
+      <h1 class="text-xl font-semibold">QuickScan — Audit Sécurité</h1>
+      <p class="text-slate-600 mt-2">Répondez aux questions ci-dessous. Un score et des recommandations seront générés automatiquement.</p>
+    </div>
+    <form method="post" action="/soumettre" class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+      {% for f in schema %}
+        <div class="col-span-1">
+          <label class="block text-sm font-medium mb-1">{{ f.label }}</label>
+          {% if f.type == 'textarea' %}
+            <textarea name="{{ f.name }}" class="w-full border rounded px-3 py-2" rows="3" placeholder="Votre réponse..."></textarea>
+          {% elif f.type == 'boolean' %}
+            <select name="{{ f.name }}" class="w-full border rounded px-3 py-2">
+              <option value="">— Sélectionner —</option>
+              <option>Oui</option>
+              <option>Non</option>
+            </select>
+          {% elif f.type == 'number' %}
+            <input type="number" name="{{ f.name }}" class="w-full border rounded px-3 py-2" />
+          {% else %}
+            <input type="text" name="{{ f.name }}" class="w-full border rounded px-3 py-2" />
+          {% endif %}
+        </div>
+      {% endfor %}
+      <div class="md:col-span-2 pt-2">
+        <button class="bg-slate-900 text-white px-5 py-2 rounded hover:bg-slate-800">Générer le rapport</button>
+      </div>
+    
+      <div class="md:col-span-2 border-t pt-4 mt-2">
+        <div class="text-sm font-medium mb-2">Offre indicative (optionnel)</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm mb-1">Montant estimatif (€/mois)</label>
+            <input type="number" name="offre_indicative_montant" class="w-full border rounded px-3 py-2" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm mb-1">Commentaires (hypothèses, options)</label>
+            <input type="text" name="offre_indicative_commentaires" class="w-full border rounded px-3 py-2" placeholder="Ex: 2 rondes nocturnes, intervention 24/7, option télésurveillance"/>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </div>
+{% endblock %}
